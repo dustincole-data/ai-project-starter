@@ -20,25 +20,35 @@ It makes a project answer two questions from day one:
 | `check.py` | Your acceptance gate: `python check.py` runs your configured checks and exits `0` (pass) or `1` (fail). Standard library only, no dependencies. |
 | `LICENSE` | MIT. |
 
-## Use it
+The goal is that a project **ends up with** these three things — not that these
+exact files land on top of whatever it already has.
 
-**Starting a new project** — click **“Use this template”** on GitHub to create a
-fresh repo pre-loaded with these files. (Or clone this repo and delete its
-`.git/` folder.)
+### Starting a new project (greenfield)
 
-**An existing project** — copy `AGENTS.md`, `CLAUDE.md`, and `check.py` into the
-repo root.
+Click **“Use this template”** on GitHub to create a fresh repo pre-loaded with
+these files (or clone this repo and delete its `.git/` folder). Nothing to
+overwrite, so just fill in the blanks:
 
-Then, either way:
-
-1. Open `AGENTS.md` and fill in the `<...>` blanks (project name, build/test
-   commands, style notes).
-2. Open `check.py` and uncomment/edit the `CHECKS` list for your stack (tests,
-   lint, build).
+1. Open `AGENTS.md` and fill in the `<...>` (project name, build/test commands,
+   style notes).
+2. Open `check.py` and uncomment/edit the `CHECKS` list for your stack.
 3. Run `python check.py` — you should get a `PASS`.
 
-That's it. Add more only when you actually need it (a `.claude/` rule, a skill, a
-git hook) — start minimal and grow on real need.
+### Adding to a project that already exists
+
+**Do not blind-copy these files in — you will overwrite work the project already
+has** (its own `AGENTS.md`, `CLAUDE.md`, `.claude/` settings, etc.). Treat the
+template as a reference checklist instead:
+
+- **Already has `AGENTS.md` / `CLAUDE.md`?** Keep them. Pull in only the *sections*
+  they're missing (e.g. the acceptance-gate line, the concise-writing rules).
+  Don't replace the files.
+- **No acceptance gate yet?** Add `check.py` and wire the project's tests into
+  `CHECKS`. If it already has a "did it pass?" command, keep that one.
+- **No `AGENTS.md` at all?** Then copying it in is safe — fill the blanks.
+
+Add more only when you actually need it (a `.claude/` rule, a skill, a git hook)
+— start minimal and grow on real need.
 
 ## Why this shape
 
